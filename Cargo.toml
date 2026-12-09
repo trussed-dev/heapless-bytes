@@ -1,6 +1,6 @@
 [package]
 name = "heapless-bytes"
-version = "0.5.0"
+version = "0.5.1"
 authors = ["The Trussed developers", "Nicolas Stalder <n@stalder.io>", "Nitrokey GmbH"]
 license = "Apache-2.0 OR MIT"
 description = "Newtype around heapless byte Vec with efficient serde."
