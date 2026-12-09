@@ -8,6 +8,9 @@
 #[cfg(feature = "bytes")]
 mod bytes_traits;
 
+#[cfg(feature = "zeroize")]
+use zeroize::Zeroize;
+
 use core::{
     cmp::Ordering,
     fmt::{self, Debug},
@@ -542,6 +545,15 @@ impl<S: BytesStorage + ?Sized, LenT: LenType> AsMut<[u8]> for BytesInner<LenT, S
     }
 }
 
+#[cfg(feature = "zeroize")]
+impl<S: BytesStorage + ?Sized + Zeroize, LenT: LenType + Zeroize> Zeroize for BytesInner<LenT, S> {
+    fn zeroize(&mut self) {
+        // ensure that no derefencing happens, this would zeroize
+        // the bytes, but not the length, leading to non-default state
+        <VecInner<u8, LenT, S> as Zeroize>::zeroize(&mut self.bytes)
+    }
+}
+
 impl<S: BytesStorage + ?Sized, LenT: LenType> Deref for BytesInner<LenT, S> {
     type Target = [u8];
 
@@ -727,5 +739,25 @@ mod tests {
         let _: Bytes<10> = (&[0; 8]).into();
         #[cfg(feature = "heapless-0.9")]
         let _: Bytes<10> = Vec::<u8, 10, usize>::new().into();
+    }
+
+    #[cfg(feature = "zeroize")]
+    #[test]
+    fn zeroize_test() {
+        fn test_zeroize<T: zeroize::Zeroize + ?Sized>(v: &mut T) {
+            v.zeroize();
+        }
+
+        let mut bytes = Bytes::<16>::new();
+        bytes.extend_from_slice(&[0x42; 15]).unwrap();
+        assert_eq!(bytes, [0x42; 15]);
+        test_zeroize::<Bytes16>(&mut bytes);
+        assert_eq!(bytes, []);
+
+        let mut bytes = Bytes::<16>::new();
+        bytes.extend_from_slice(&[0x42; 15]).unwrap();
+        assert_eq!(bytes, [0x42; 15]);
+        test_zeroize::<BytesView>(&mut bytes);
+        assert_eq!(bytes, []);
     }
 }
