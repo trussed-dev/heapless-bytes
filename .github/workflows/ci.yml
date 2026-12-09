@@ -14,12 +14,12 @@ jobs:
     - uses: actions/checkout@master
 
     - name: Check code
-      run: cargo check
+      run: cargo check --all-features
     - name: Run tests
-      run: cargo test
+      run: cargo test --all-features
     - name: Run rustfmt
       run: cargo fmt -- --check
     - name: Run clippy
-      run: cargo clippy -- --deny warnings
+      run: cargo clippy --all-features -- --deny warnings
     - name: Check documentation
       run: RUSTDOCFLAGS="-D warnings" cargo doc --no-deps
