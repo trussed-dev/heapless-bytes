@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Fix the `Bytes` trait implementation. ([#15][])
+
 ## [v0.5.1][] (2026-12-09)
 
 - Add `zeroize` feature and implement `Zeroize` for the relevant structures.
@@ -26,5 +28,4 @@
 [#6]: https://github.com/trussed-dev/heapless-bytes/pull/6
 [#8]: https://github.com/trussed-dev/heapless-bytes/pull/8
 [#11]: https://github.com/trussed-dev/heapless-bytes/pull/11
-
-
+[#15]: https://github.com/trussed-dev/heapless-bytes/pull/15
