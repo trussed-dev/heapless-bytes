@@ -22,5 +22,5 @@ serde_test = "1.0.176"
 
 [features]
 "heapless-0.9" = []
-bytes = ["dep:bytes"]
+bytes = ["dep:bytes", "heapless/bytes"]
 zeroize = ["dep:zeroize", "heapless/zeroize"]

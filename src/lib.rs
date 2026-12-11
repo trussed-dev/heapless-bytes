@@ -51,7 +51,7 @@ mod storage {
     /// - [`Bytes<N>`](crate::Bytes) = `BytesInner<OwnedVecStorage<u8, N>>`
     /// - [`BytesView<T>`](crate::BytesView) = `BytesInner<ViewVecStorage<u8>>`
     ///
-    /// `Bytes` can be unsized into `StrinsgView`, either by unsizing coercions such as `&mut Bytes -> &mut BytesView` or
+    /// `Bytes` can be unsized into `BytesView`, either by unsizing coercions such as `&mut Bytes -> &mut BytesView` or
     /// `Box<Bytes> -> Box<BytesView>`, or explicitly with [`.as_view()`](crate::Bytes::as_view) or [`.as_mut_view()`](crate::Bytes::as_mut_view).
     ///
     /// This trait is sealed, so you cannot implement it for your own types. You can only use
@@ -423,7 +423,7 @@ impl<S: BytesStorage + ?Sized, LenT: LenType> BytesInner<LenT, S> {
     ///
     /// # Panics
     ///
-    /// Panics if `index > len`.
+    /// Panics if `index >= len`.
     pub fn insert(&mut self, index: usize, value: u8) -> Result<(), ()> {
         self.bytes.insert(index, value).map_err(drop)
     }
@@ -433,7 +433,7 @@ impl<S: BytesStorage + ?Sized, LenT: LenType> BytesInner<LenT, S> {
     ///
     /// # Panics
     ///
-    /// Panics if `index > len`.
+    /// Panics if `index >= len`.
     pub fn remove(&mut self, index: usize) -> u8 {
         self.bytes.remove(index)
     }
